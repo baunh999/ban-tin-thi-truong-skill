@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin thị trường</title>
+<meta name="claude:search" content="Trang bản tin thị trường giá vật tư cơ điện: giá đồng và nhôm LME, dầu WTI và Brent, xăng dầu trong nước và tỷ giá USD/VND. Người xem chọn từng kỳ bản tin, xem bảng giá có mức thay đổi, biểu đồ lịch sử giá, tin chính kèm gợi ý cho người mua hàng, và sao chép email để dán vào Outlook. Giao diện xanh dương kiểu bảng tin hàng hóa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Serif:opsz,wght@8..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F6FA,#0A1626);--card:light-dark(#FFFFFF,#102238);--ink:light-dark(#152233,#E6EEF8);--mut:light-dark(#5B6878,#9DB0C6);--line:light-dark(#DCE3EE,#22384F);--blue:#106EBE;--deep:#0B4F8A;--cyan:#4FC3E8;--up:light-dark(#C0392B,#FF7B6B);--down:light-dark(#1E8449,#5FD08A);--flat:light-dark(#6B7280,#9DB0C6);--note:light-dark(#EAF7FC,#0F3048);--link:light-dark(#106EBE,#7CC4FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(120deg,#0B4F8A,#106EBE 55%,#2B86D3);color:#fff;padding:22px 0 26px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.logo{font:700 26px/1 'Roboto Serif',Georgia,serif;letter-spacing:.06em}
+.logo small{display:block;font:500 14px Roboto,Arial,sans-serif;letter-spacing:0;color:#DCEAF8;margin-top:6px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,button{font:500 16px Roboto,Arial,sans-serif;min-height:44px;border-radius:8px;padding:0 14px;cursor:pointer}
+select{background:#fff;color:#0B4F8A;border:0}
+button{background:var(--cyan);color:#06263F;border:0}
+button.ghost{background:transparent;color:#fff;border:1px solid #9CCBF2}
+button:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #FFD54F;outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+h1{font:700 clamp(28px,4vw,44px)/1.08 Roboto,Arial,sans-serif;margin:6px 0 12px}
+.meta{color:#DCEAF8;font-size:14px}
+.hero p{color:#EAF3FC;max-width:62ch}
+.chartbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:14px 16px}
+.chartbox h3{margin:0;font-size:17px}
+.chartbox .sub{font-size:13px;color:#DCEAF8}
+#chart{width:100%;height:220px;display:block;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,auto);grid-auto-flow:column;gap:12px;margin-top:22px}
+.tile{background:#fff;color:#152233;border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;border:2px solid transparent;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;width:100%;height:100%;min-height:96px}
+.tile.on{border-color:var(--cyan);box-shadow:0 0 0 2px #0B4F8A inset}
+.tile b{display:block;font-size:14px;line-height:1.3;font-weight:500;color:#5B6878;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile .v{font-size:26px;line-height:1.15;font-weight:700;color:#0B4F8A}
+.tile .c{font-size:13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;margin-top:auto}
+.tile .c>span{white-space:nowrap}
+.tile a.bd{color:#106EBE;font-weight:500;white-space:nowrap;padding:4px 0;text-decoration:none}.tile a.bd:hover{text-decoration:underline}
+.tile:focus-visible{outline:3px solid #FFD54F;outline-offset:2px}
+main{padding:26px 0 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+h2{font-size:20px;margin:0 0 12px;color:light-dark(#0B4F8A,#9CCBF2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--blue);color:#fff;text-align:right;padding:10px 12px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:light-dark(#EEF5FC,#16304C)}
+tr.grp td{background:light-dark(#F6F9FC,#0D1E31);font-size:13px;color:var(--mut);cursor:default}
+td small{display:block;color:var(--mut);font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--flat)}
+.src{font-size:13px;color:var(--mut);margin:10px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tin{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+@supports (grid-template-rows:subgrid){.tin{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:8px;align-content:start}.grid2{row-gap:16px}}
+.tin h3{margin:0;font-size:17px;line-height:1.35;color:light-dark(#0B4F8A,#CFE5FA)}
+.tin p{margin:0;font-size:15px}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--blue);color:#fff;font-weight:700;border-radius:6px;margin-right:8px;font-size:14px}
+.y{background:var(--note);border-left:4px solid var(--cyan);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.y b{display:block;font-size:13px;color:var(--link)}
+.from{font-size:13px;color:var(--mut)}
+.tvnote{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.tv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tvc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tvc h3{margin:0;font-size:16px;color:light-dark(#0B4F8A,#CFE5FA)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#F1F4F8,#16304C)}
+.tag.tang{color:var(--up)}.tag.giam{color:var(--down)}.tag.di_ngang,.tag.kho_doan{color:var(--flat)}
+.tvc .tc{font-size:13px;color:var(--mut)}
+.tvc .td{margin-top:auto;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
+ul.nh{margin:0;padding:0;list-style:none}
+ul.nh li{padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative}
+ul.nh li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;background:var(--cyan)}
+.warn{border-left:4px solid #E0A800}
+.warn ul{margin:0;padding-left:20px}
+.hist{display:flex;flex-wrap:wrap;gap:8px}
+.hist a{padding:10px 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;min-height:44px}
+.hist a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+#msg{font-size:14px;color:#fff;min-height:1em}
+footer{background:linear-gradient(120deg,#0B4F8A,#106EBE 55%,#2B86D3);color:#fff;padding:20px 0;font-size:13px}
+.scroll{overflow-x:auto}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}.tile b{white-space:normal}.tile .c{flex-wrap:wrap;row-gap:0}}
+@media(max-width:600px){table{font-size:13px}td,th{padding:8px 6px}td small{font-size:12px}.wrap{padding:0 14px}section{padding:16px 14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="logo">RICONS<small>Bản tin thị trường · đồng, nhôm LME, dầu, xăng dầu, tỷ giá USD</small></div>
+   <div class="pick">
+    <label for="ky" class="meta">Kỳ</label>
+    <select id="ky" aria-label="Chọn kỳ bản tin"></select>
+    <button id="copy" type="button">Sao chép email cho Outlook</button>
+   </div>
+  </div>
+  <div id="msg" role="status"></div>
+  <div class="hero">
+   <div>
+    <div class="meta" id="hmeta">Đang tải dữ liệu…</div>
+    <h1 id="h1">Bản tin thị trường</h1>
+    <p id="tq"></p>
+   </div>
+   <div class="chartbox">
+    <h3 id="ctitle">Lịch sử giá</h3>
+    <div class="sub" id="csub">Chọn một mặt hàng để xem</div>
+    <svg id="chart" role="img" aria-label="Biểu đồ lịch sử giá"></svg>
+   </div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+ </div>
+</header>
+<main class="wrap">
+ <section>
+  <h2>Bảng giá kỳ này</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Mặt hàng</th><th>Kỳ trước</th><th>Kỳ này</th><th>So kỳ trước</th><th>So 7 ngày</th></tr></thead>
+   <tbody id="tb"></tbody>
+  </table></div>
+  <p class="src" id="src"></p>
+ </section>
+ <section>
+  <h2>3 tin chính</h2>
+  <div class="grid2" id="tin"></div>
+ </section>
+ <section id="tvsec">
+  <h2>Triển vọng 7 ngày tới</h2>
+  <p class="tvnote" id="tvnote"></p>
+  <div class="tv" id="tv"></div>
+ </section>
+ <section>
+  <h2>Tin nhanh</h2>
+  <ul class="nh" id="nh"></ul>
+ </section>
+ <section class="warn" id="lysec">
+  <h2>Cần kiểm tra trước khi gửi</h2>
+  <ul id="ly"></ul>
+ </section>
+ <section>
+  <h2>Các kỳ đã phát hành</h2>
+  <div class="hist" id="hist"></div>
+  <p class="src" id="next"></p>
+ </section>
+</main>
+<footer><div class="wrap">Bản tin phát hành 2 ngày một lần, cập nhật tự động. Nguồn: LME, OilPrice.com, Vietcombank, PVOIL, IEA, S&amp;P Global, Reuters và các nguồn ghi trong từng tin. Bản tin chỉ mang tính tham khảo; giá thực tế khi mua hàng theo báo giá của nhà cung cấp.</div></footer>
+<script>
+{
+const ITEMS=[
+ {k:'DONG',t:'Đồng LME',u:'USD/tấn',dp:0,bd:'https://www.lme.com/metals/non-ferrous/lme-copper#Price+graphs'},
+ {k:'NHOM',t:'Nhôm LME',u:'USD/tấn',dp:0,bd:'https://www.lme.com/metals/non-ferrous/lme-aluminium#Price+graphs'},
+ {k:'WTI',t:'Dầu WTI',u:'USD/thùng',dp:2,bd:'https://oilprice.com/oil-price-charts/'},
+ {k:'BRENT',t:'Dầu Brent',u:'USD/thùng',dp:2,bd:'https://oilprice.com/oil-price-charts/'},
+ {g:'Giá bán lẻ trong nước (PVOIL)'},
+ {k:'XANG95',t:'Xăng E10 RON 95-III',s:'Xăng RON 95 (PVOIL)',u:'đồng/lít',dp:0,bd:'https://www.pvoil.com.vn/tin-gia-xang-dau'},
+ {k:'XANG92',t:'Xăng E5 RON 92-II',s:'Xăng RON 92 (PVOIL)',u:'đồng/lít',dp:0,bd:'https://www.pvoil.com.vn/tin-gia-xang-dau'},
+ {k:'DO005',t:'Dầu DO 0,05S-II',s:'Dầu DO 0,05S (PVOIL)',u:'đồng/lít',dp:0,bd:'https://www.pvoil.com.vn/tin-gia-xang-dau'},
+ {k:'DO0001',t:'Dầu DO 0,001S-V',s:'Dầu DO 0,001S (PVOIL)',u:'đồng/lít',dp:0,bd:'https://www.pvoil.com.vn/tin-gia-xang-dau'},
+ {k:'USD_MUA',t:'USD/VND mua vào',u:'Vietcombank, chuyển khoản',dp:0,pdp:2},
+ {k:'USD_BAN',t:'USD/VND bán ra',u:'Vietcombank',dp:0,pdp:2}
+];
+const TILES=['DONG','NHOM','WTI','BRENT','XANG95','XANG92','DO0001','DO005','USD_MUA','USD_BAN'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,dp)=>v==null?'chưa có dữ liệu':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const dmy=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const dm=s=>{if(!s)return'';const[,m,d]=s.split('-');return d+'/'+m};
+function pct(a,b,dp=1){if(a==null||b==null||!b)return'<span class="flat">chưa có dữ liệu</span>';const p=(a-b)/b*100,r=Number(p.toFixed(dp));
+ const c=r>0?'up':r<0?'down':'flat',s=r>0?'▲':r<0?'▼':'■';return `<span class="${c}">${s} ${Math.abs(r).toLocaleString('vi-VN',{minimumFractionDigits:dp,maximumFractionDigits:dp})}%</span>`}
+let D=null,cur=null,sel='DONG';
+function issue(){return D.ky.find(k=>k.so===cur)||D.ky[D.ky.length-1]}
+function series(key){const m=new Map();for(const k of D.ky){const g=k.gia?.[key];if(!g)continue;
+ for(const[v,d]of[[g.m7,g.ngay_m7],[g.truoc,g.ngay_truoc],[g.nay,g.ngay_nay]])if(v!=null&&d)m.set(d,v)}
+ return[...m].sort((a,b)=>a[0]<b[0]?-1:1)}
+function draw(){const svg=$('chart'),it=ITEMS.find(i=>i.k===sel);if(!D||!it)return;
+ const s=series(sel),W=svg.clientWidth||400,H=220,L=58,R=14,T=14,B=28;
+ $('ctitle').textContent=it.t+' ('+it.u.split(',')[0]+')';
+ $('csub').textContent=s.length?`${s.length} mốc giá từ ${dmy(s[0][0])} đến ${dmy(s[s.length-1][0])}, ghép từ các kỳ bản tin`:'Chưa có dữ liệu';
+ if(s.length<2){svg.innerHTML='';return}
+ const t0=Date.parse(s[0][0]),t1=Date.parse(s[s.length-1][0]),vs=s.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);const pad=(hi-lo)*.15||hi*.01;lo-=pad;hi+=pad;
+ const x=d=>L+(Date.parse(d)-t0)/((t1-t0)||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g='';for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.18)"/><text x="${L-6}" y="${yy+4}" fill="#DCEAF8" font-size="12" text-anchor="end">${num(v,it.dp>0?1:0)}</text>`}
+ const pts=s.map(p=>`${x(p[0])},${y(p[1])}`).join(' ');
+ const step=Math.ceil(s.length/6);
+ const lab=s.map((p,i)=>(i%step===0||i===s.length-1)?`<text x="${x(p[0])}" y="${H-8}" fill="#DCEAF8" font-size="12" text-anchor="middle">${dm(p[0])}</text>`:'').join('');
+ const dots=s.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="#4FC3E8"><title>${dmy(p[0])}: ${num(p[1],it.dp)}</title></circle>`).join('');
+ const last=s[s.length-1];
+ svg.innerHTML=g+`<polyline points="${pts}" fill="none" stroke="#4FC3E8" stroke-width="3" stroke-linejoin="round"/>`+dots+lab+
+  `<text x="${Math.min(x(last[0]),W-R)}" y="${y(last[1])-10}" fill="#fff" font-size="13" font-weight="700" text-anchor="end">${num(last[1],it.dp)}</text>`}
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+function pick(k){sel=k;document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));draw()}
+function render(){const k=issue();cur=k.so;
+ $('ky').value=k.so;
+ $('hmeta').textContent=`Số ${k.so} · phát hành ${dmy(k.ngay)}`;
+ $('h1').textContent=k.tin?.[0]?.tieu_de||'Bản tin thị trường';
+ $('tq').textContent=k.tong_quan||'';
+ const tile=i=>{const g=k.gia[i.k]||{};return `<div class="tile" role="button" tabindex="0" data-k="${i.k}"><b>${esc(i.s||i.t)}</b><span class="v">${num(g.nay,i.dp)}</span><div class="c"><span>${pct(g.nay,g.m7,i.pdp||1)} so 7 ngày</span>${i.bd?`<a class="bd" href="${esc(i.bd)}" target="_blank" rel="noopener" title="Mở biểu đồ giá trên trang nguồn">Biểu đồ ›</a>`:''}</div></div>`};
+ $('tiles').innerHTML=TILES.map(x=>ITEMS.find(i=>i.k===x)).map(tile).join('');
+ $('tb').innerHTML=ITEMS.map(i=>{if(i.g)return `<tr class="grp"><td colspan="5">${esc(i.g)}, áp dụng từ 15:00 ngày ${dmy(k.pvoil_ky)}. Giá đã gồm thuế. <a href="https://www.pvoil.com.vn/tin-gia-xang-dau">Lịch sử giá PVOIL</a></td></tr>`;
+  const g=k.gia[i.k]||{};return `<tr data-k="${i.k}" tabindex="0"><td>${esc(i.t)}<small>${esc(i.u)}</small></td><td>${num(g.truoc,i.dp)}</td><td><b>${num(g.nay,i.dp)}</b></td><td>${pct(g.nay,g.truoc,i.pdp||1)}</td><td>${pct(g.nay,g.m7,i.pdp||1)}</td></tr>`}).join('');
+ $('src').textContent='Nguồn và ngày lấy giá: '+(k.nguon_gia||'').replace(/\.\s*$/,'')+'. Đỏ: giá tăng (bất lợi cho người mua). Xanh: giá giảm. Bấm một dòng để xem biểu đồ.';
+ $('tin').innerHTML=(k.tin||[]).map((t,i)=>`<article class="tin"><h3><span class="n">${i+1}</span>${esc(t.tieu_de)}</h3><p>${esc(t.noi_dung)}</p><div class="from">Nguồn: <a href="${esc(t.link)}">${esc(t.nguon)}</a></div><div class="y"><b>Tin này có ý nghĩa gì với bạn</b>${esc(t.y_nghia)}</div></article>`).join('');
+ const TV={tang:'▲ Có thể tăng',giam:'▼ Có thể giảm',di_ngang:'↔ Đi ngang',kho_doan:'? Khó đoán'};
+ const tv=k.trien_vong;$('tvsec').hidden=!tv;
+ if(tv){$('tvnote').textContent=tv.ghi_chu||'';
+  $('tv').innerHTML=(tv.muc||[]).map(m=>`<article class="tvc"><h3>${esc(m.mat_hang)}</h3><span class="tag ${esc(m.xu_huong)}">${esc(TV[m.xu_huong]||m.xu_huong)}</span><span class="tc">Độ tin cậy: ${esc(m.tin_cay)}</span><p style="margin:0">${esc(m.ly_do)}${m.link?` <a href="${esc(m.link)}">(${esc(m.nguon)})</a>`:''}</p><div class="td"><b>Cần theo dõi:</b> ${esc(m.theo_doi)}</div></article>`).join('')}
+ $('nh').innerHTML=(k.nhanh||[]).map(n=>`<li>${esc(n.noi_dung)} <a href="${esc(n.link)}">(${esc(n.nguon)})</a></li>`).join('');
+ $('lysec').hidden=!(k.luu_y||[]).length;
+ $('ly').innerHTML=(k.luu_y||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+ $('hist').innerHTML=[...D.ky].reverse().map(x=>`<a href="#so-${esc(x.so)}" class="${x.so===k.so?'on':''}">Số ${esc(x.so)} · ${dmy(x.ngay)}</a>`).join('');
+ $('next').textContent=`Cập nhật lần cuối ${dmy(D.cap_nhat)}.`+(D.ky_tiep_theo?` Kỳ tiếp theo dự kiến ${dmy(D.ky_tiep_theo)}.`:'');
+ pick(sel)}
+function fromHash(){const m=location.hash.match(/^#so-(\w+)$/);cur=m?m[1]:D.ky[D.ky.length-1].so;render()}
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;const t=e.target.closest('[data-k]');if(t)pick(t.dataset.k)});
+document.addEventListener('keydown',e=>{const t=e.target.closest?.('tr[data-k],.tile[data-k]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.k)}});
+$('ky').addEventListener('change',e=>{location.hash='so-'+e.target.value});
+addEventListener('hashchange',fromHash);
+$('copy').addEventListener('click',async()=>{const k=issue();$('msg').textContent='Đang chuẩn bị…';
+ try{const h=await (await fetch(k.email)).text();
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([h],{type:'text/plain'})})]);
+   $('msg').textContent=`Đã sao chép email Số ${k.so}. Mở thư mới trong Outlook và nhấn Ctrl+V.`}
+  catch(_){await navigator.clipboard.writeText(h);$('msg').textContent=`Đã sao chép mã HTML Số ${k.so}. Trong Outlook cổ điển: Insert > Attach File > chọn file .html > Insert as Text.`}
+ }catch(_){$('msg').textContent='Trình duyệt không cho sao chép. Hãy nhờ Claude gửi file email HTML.'}});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;
+ $('ky').innerHTML=[...D.ky].reverse().map(k=>`<option value="${esc(k.so)}">Số ${esc(k.so)} · ${dmy(k.ngay)}</option>`).join('');
+ fromHash()}).catch(()=>{$('hmeta').textContent='Không tải được dữ liệu.'});
+}
+</script>
+</body>
+</html>

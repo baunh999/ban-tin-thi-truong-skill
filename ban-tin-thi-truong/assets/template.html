@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản tin thị trường - {{NGAY}}</title>
+<!--
+  HƯỚNG DẪN DÙNG MẪU
+  - Thay mọi {{...}} bằng nội dung thật. Không để sót {{ }} trong file giao cho người dùng.
+  - Chỉ dùng table + CSS inline (Outlook không hỗ trợ flexbox, grid, CSS ngoài, JavaScript).
+  - Màu thay đổi giá (góc nhìn người mua):
+      tăng  -> color:#C0392B, ký hiệu ▲   (vd: ▲ 1,2%)
+      giảm  -> color:#1E8449, ký hiệu ▼   (vd: ▼ 0,8%)
+      không đổi -> color:#6B7280, ký hiệu ■ 0,0%
+      thiếu dữ liệu -> color:#9CA3AF, chữ "chưa có dữ liệu"
+  - Cột "Kỳ trước" ({{..._TRUOC}}) ghi giá dùng để tính "So kỳ trước", cùng định dạng số với cột "Kỳ này".
+  - Khối TIN CHÍNH lặp đúng 3 lần. Khối TIN NHANH lặp tối đa 4 lần.
+  - Nút "Xem biểu đồ giá": thay {{LINK_BD_DONG}}, {{LINK_BD_NHOM}}, {{LINK_BD_WTI}}, {{LINK_BD_BRENT}}, {{LINK_BD_USD}}, {{LINK_BD_PVOIL}}
+    bằng link đã mở thử thành công trong kỳ này (danh sách link trong SKILL.md). Link nào lỗi thì xóa cả bảng nút của dòng đó.
+  - Logo: tạm là chữ RICONS. Khi có file logo, thay ô chữ bằng <img src="..." width="160" alt="Ricons" style="display:block;border:0;">
+-->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body,table,td,p,a,span{font-family:'Roboto',Arial,Helvetica,sans-serif;}</style>
+<!--[if mso]><style>body,table,td,p,a,span{font-family:Arial,Helvetica,sans-serif !important;}</style><![endif]-->
+</head>
+<body style="margin:0;padding:0;background-color:#EEF2F8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF2F8" style="background-color:#EEF2F8;">
+<tr><td align="center" style="padding:24px 12px;">
+
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:640px;background-color:#FFFFFF;font-family:Roboto,Arial,Helvetica,sans-serif;color:#1F2937;">
+
+  <!-- ===== HEADER ===== -->
+  <tr>
+    <td bgcolor="#106EBE" style="background-color:#106EBE;background-image:linear-gradient(135deg,#0B4F8A 0%,#106EBE 55%,#2B86D3 100%);padding:32px 36px 26px 36px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:bold;letter-spacing:2px;color:#FFFFFF;">RICONS</td>
+          <td align="right" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:12px;color:#DCEAF8;line-height:18px;">Số {{SO_KY}}<br>{{NGAY}}</td>
+        </tr>
+        <tr><td colspan="2" style="padding-top:14px;"><table role="presentation" width="56" cellpadding="0" cellspacing="0" border="0"><tr><td height="3" bgcolor="#4FC3E8" style="background-color:#4FC3E8;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+        <tr>
+          <td colspan="2" style="padding-top:14px;font-size:26px;font-weight:bold;color:#FFFFFF;">Bản tin thị trường</td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding-top:6px;font-size:13px;color:#DCEAF8;">Đồng LME &middot; Nhôm LME &middot; Dầu WTI &middot; Dầu Brent &middot; Xăng dầu &middot; Tỷ giá USD/VND</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- ===== 1. LỜI CHÀO (giữ nguyên từng chữ) ===== -->
+  <tr>
+    <td style="padding:28px 36px 8px 36px;font-size:15px;line-height:24px;color:#1F2937;">
+      <p style="margin:0 0 12px 0;">Chào anh chị,</p>
+      <p style="margin:0;">Đây là bản tin thị trường dành cho chuyên viên mua hàng và quản lý dự án cơ điện. Mỗi kỳ, chúng tôi tóm tắt biến động giá đồng, nhôm LME, giá dầu và tỷ giá USD, kèm những điểm cần lưu ý khi lên kế hoạch mua vật tư.</p>
+    </td>
+  </tr>
+
+  <!-- ===== 2. BẢNG GIÁ ===== -->
+  <tr>
+    <td style="padding:24px 36px 8px 36px;">
+      <p style="margin:0 0 12px 0;font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#106EBE;text-transform:uppercase;">Bảng giá kỳ này</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-size:13px;">
+        <tr bgcolor="#106EBE" style="background-color:#106EBE;color:#FFFFFF;">
+          <td style="padding:10px 10px;font-weight:bold;color:#FFFFFF;">Mặt hàng</td>
+          <td align="right" style="padding:10px 10px;font-weight:bold;color:#DCEAF8;">Kỳ trước</td>
+          <td align="right" style="padding:10px 10px;font-weight:bold;color:#FFFFFF;">Kỳ này</td>
+          <td align="right" style="padding:10px 10px;font-weight:bold;color:#FFFFFF;">So kỳ trước</td>
+          <td align="right" style="padding:10px 10px;font-weight:bold;color:#FFFFFF;">So 7 ngày trước</td>
+        </tr>
+        <!-- Dòng Đồng: viền trái màu đồng để nhận ra nhanh -->
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #B87333;"><b>Đồng LME</b><br><span style="font-size:11px;color:#6B7280;">USD/tấn</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_DONG}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{DONG_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{DONG_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DONG_MAU_KT}};">{{DONG_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DONG_MAU_7N}};">{{DONG_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #A7B4C2;"><b>Nhôm LME</b><br><span style="font-size:11px;color:#6B7280;">USD/tấn</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_NHOM}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{NHOM_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{NHOM_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{NHOM_MAU_KT}};">{{NHOM_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{NHOM_MAU_7N}};">{{NHOM_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #374151;"><b>Dầu WTI</b><br><span style="font-size:11px;color:#6B7280;">USD/thùng</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_WTI}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{WTI_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{WTI_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{WTI_MAU_KT}};">{{WTI_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{WTI_MAU_7N}};">{{WTI_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #374151;"><b>Dầu Brent</b><br><span style="font-size:11px;color:#6B7280;">USD/thùng</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_BRENT}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{BRENT_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{BRENT_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{BRENT_MAU_KT}};">{{BRENT_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{BRENT_MAU_7N}};">{{BRENT_7N}}</td>
+        </tr>
+        <!-- NHÓM XĂNG DẦU TRONG NƯỚC (PVOIL). "So kỳ trước" = so với kỳ điều chỉnh giá trước của PVOIL, không phải bản tin kỳ trước. -->
+        <tr>
+          <td colspan="5" bgcolor="#F3F6FA" style="background-color:#F3F6FA;padding:9px 10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #D4A017;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="font-size:12px;font-weight:bold;color:#0B4F8A;">Giá bán lẻ trong nước (PVOIL), áp dụng từ {{PVOIL_NGAY}}<br><span style="font-weight:normal;color:#6B7280;font-size:11px;">So kỳ trước = so với kỳ điều chỉnh giá trước. Giá đã gồm thuế GTGT và thuế bảo vệ môi trường.</span></td>
+              <td align="right" valign="middle"><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_PVOIL}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;white-space:nowrap;">Xem lịch sử giá &rsaquo;</a></td></tr></table></td>
+            </tr></table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #D4A017;"><b>Xăng E10 RON 95-III</b><br><span style="font-size:11px;color:#6B7280;">đồng/lít</span></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{XANG95_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{XANG95_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{XANG95_MAU_KT}};">{{XANG95_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{XANG95_MAU_7N}};">{{XANG95_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #D4A017;"><b>Xăng E5 RON 92-II</b><br><span style="font-size:11px;color:#6B7280;">đồng/lít</span></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{XANG92_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{XANG92_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{XANG92_MAU_KT}};">{{XANG92_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{XANG92_MAU_7N}};">{{XANG92_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #D4A017;"><b>Dầu DO 0,05S-II</b><br><span style="font-size:11px;color:#6B7280;">đồng/lít</span></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{DO005_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{DO005_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DO005_MAU_KT}};">{{DO005_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DO005_MAU_7N}};">{{DO005_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #D4A017;"><b>Dầu DO 0,001S-V</b><br><span style="font-size:11px;color:#6B7280;">đồng/lít</span></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{DO0001_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{DO0001_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DO0001_MAU_KT}};">{{DO0001_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{DO0001_MAU_7N}};">{{DO0001_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #4FC3E8;"><b>USD/VND mua vào</b><br><span style="font-size:11px;color:#6B7280;">Vietcombank, chuyển khoản</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_USD}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{USD_MUA_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{USD_MUA_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{USD_MUA_MAU_KT}};">{{USD_MUA_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{USD_MUA_MAU_7N}};">{{USD_MUA_7N}}</td>
+        </tr>
+        <tr>
+          <td style="padding:10px;border-bottom:1px solid #E5E7EB;border-left:4px solid #4FC3E8;"><b>USD/VND bán ra</b><br><span style="font-size:11px;color:#6B7280;">Vietcombank</span><!-- NÚT BIỂU ĐỒ: xóa cả bảng này nếu link không kiểm tra được --><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr><td bgcolor="#EAF2FB" style="background-color:#EAF2FB;border:1px solid #106EBE;border-radius:3px;padding:3px 9px;"><a href="{{LINK_BD_USD}}" target="_blank" style="font-family:Roboto,Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#106EBE;text-decoration:none;">Xem biểu đồ giá &rsaquo;</a></td></tr></table></td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:#4B5563;">{{USD_BAN_TRUOC}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;font-weight:bold;">{{USD_BAN_GIA}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{USD_BAN_MAU_KT}};">{{USD_BAN_KT}}</td>
+          <td align="right" style="padding:10px;border-bottom:1px solid #E5E7EB;color:{{USD_BAN_MAU_7N}};">{{USD_BAN_7N}}</td>
+        </tr>
+      </table>
+      <p style="margin:8px 0 0 0;font-size:11px;line-height:16px;color:#6B7280;">Nguồn và ngày lấy giá: {{NGUON_GIA}}. Mũi tên đỏ: giá tăng (bất lợi cho người mua). Mũi tên xanh: giá giảm.</p>
+    </td>
+  </tr>
+
+  <!-- ===== 3. TỔNG QUAN ===== -->
+  <tr>
+    <td style="padding:24px 36px 4px 36px;">
+      <p style="margin:0 0 10px 0;font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#106EBE;text-transform:uppercase;">Tổng quan kỳ này</p>
+      <p style="margin:0;font-size:15px;line-height:24px;color:#1F2937;">{{TONG_QUAN}}</p>
+    </td>
+  </tr>
+
+  <!-- ===== 4. TIN CHÍNH (lặp đúng 3 lần, đánh số 1-3) ===== -->
+  <tr>
+    <td style="padding:24px 36px 0 36px;">
+      <p style="margin:0;font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#106EBE;text-transform:uppercase;">3 tin chính</p>
+    </td>
+  </tr>
+  <!-- BẮT ĐẦU KHỐI TIN CHÍNH -->
+  <tr>
+    <td style="padding:14px 36px 6px 36px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #DCE3EE;">
+        <tr>
+          <td style="padding:18px 20px 6px 20px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td width="30" height="30" align="center" bgcolor="#106EBE" style="background-color:#106EBE;color:#FFFFFF;font-size:14px;font-weight:bold;">{{TIN_SO}}</td>
+              <td style="padding-left:12px;font-size:17px;line-height:23px;font-weight:bold;color:#0B4F8A;">{{TIN_TIEU_DE}}</td>
+            </tr></table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px 20px 4px 20px;font-size:14px;line-height:22px;color:#374151;">{{TIN_NOI_DUNG}}</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 20px 14px 20px;font-size:12px;color:#6B7280;">Nguồn: <a href="{{TIN_LINK}}" style="color:#106EBE;text-decoration:underline;">{{TIN_NGUON}}</a></td>
+        </tr>
+        <tr>
+          <td style="padding:0 20px 18px 20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td bgcolor="#EAF7FC" style="background-color:#EAF7FC;border-left:4px solid #4FC3E8;padding:12px 16px;">
+                  <p style="margin:0 0 4px 0;font-size:12px;font-weight:bold;color:#106EBE;">Tin này có ý nghĩa gì với bạn</p>
+                  <p style="margin:0;font-size:14px;line-height:21px;color:#1F2937;">{{TIN_Y_NGHIA}}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- KẾT THÚC KHỐI TIN CHÍNH -->
+
+  <!-- ===== 5. TIN NHANH (tối đa 4 dòng) ===== -->
+  <tr>
+    <td style="padding:22px 36px 8px 36px;">
+      <p style="margin:0 0 6px 0;font-size:12px;font-weight:bold;letter-spacing:1.5px;color:#106EBE;text-transform:uppercase;">Tin nhanh</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <!-- BẮT ĐẦU KHỐI TIN NHANH -->
+        <tr>
+          <td width="14" valign="top" style="padding:18px 0 10px 0;border-bottom:1px solid #E5E7EB;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="6" height="6" bgcolor="#4FC3E8" style="background-color:#4FC3E8;font-size:0;line-height:0;margin-top:8px;">&nbsp;</td></tr></table></td>
+          <td style="padding:10px 0 10px 6px;border-bottom:1px solid #E5E7EB;font-size:14px;line-height:21px;color:#374151;">{{TIN_NHANH_NOI_DUNG}} <a href="{{TIN_NHANH_LINK}}" style="font-size:12px;color:#106EBE;">({{TIN_NHANH_NGUON}})</a></td>
+        </tr>
+        <!-- KẾT THÚC KHỐI TIN NHANH -->
+      </table>
+    </td>
+  </tr>
+
+  <!-- ===== FOOTER ===== -->
+  <tr>
+    <td style="padding:24px 36px 0 36px;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td bgcolor="#106EBE" style="background-color:#106EBE;background-image:linear-gradient(135deg,#0B4F8A 0%,#106EBE 55%,#2B86D3 100%);padding:22px 36px;font-size:11px;line-height:17px;color:#FFFFFF;">
+      <p style="margin:0 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:bold;letter-spacing:1px;color:#FFFFFF;">RICONS</p>
+      <p style="margin:0 0 6px 0;">Bản tin thị trường phát hành 2 ngày một lần. Nguồn: LME, Vietcombank, PVOIL, S&amp;P Global, IEA và các nguồn ghi trong từng tin.</p>
+      <p style="margin:0;">Bản tin chỉ mang tính tham khảo. Giá thực tế khi mua hàng theo báo giá của nhà cung cấp.</p>
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
