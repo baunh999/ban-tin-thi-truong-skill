@@ -121,7 +121,6 @@ footer{background:linear-gradient(120deg,#0B4F8A,#106EBE 55%,#2B86D3);color:#fff
    <thead><tr><th>Mặt hàng</th><th>Kỳ trước</th><th>Kỳ này</th><th>So kỳ trước</th><th>So 7 ngày</th></tr></thead>
    <tbody id="tb"></tbody>
   </table></div>
-  <p class="src" id="src"></p>
  </section>
  <section>
   <h2>3 tin chính</h2>
@@ -201,7 +200,6 @@ function render(){const k=issue();cur=k.so;
  $('tiles').innerHTML=TILES.map(x=>ITEMS.find(i=>i.k===x)).map(tile).join('');
  $('tb').innerHTML=ITEMS.map(i=>{if(i.g)return `<tr class="grp"><td colspan="5">${esc(i.g)}, áp dụng từ 15:00 ngày ${dmy(k.pvoil_ky)}. Giá đã gồm thuế. <a href="https://www.pvoil.com.vn/tin-gia-xang-dau">Lịch sử giá PVOIL</a></td></tr>`;
   const g=k.gia[i.k]||{};return `<tr data-k="${i.k}" tabindex="0"><td>${esc(i.t)}<small>${esc(i.u)}</small></td><td>${num(g.truoc,i.dp)}</td><td><b>${num(g.nay,i.dp)}</b></td><td>${pct(g.nay,g.truoc,i.pdp||1)}</td><td>${pct(g.nay,g.m7,i.pdp||1)}</td></tr>`}).join('');
- $('src').textContent='Nguồn và ngày lấy giá: '+(k.nguon_gia||'').replace(/\.\s*$/,'')+'. Đỏ: giá tăng (bất lợi cho người mua). Xanh: giá giảm. Bấm một dòng để xem biểu đồ.';
  $('tin').innerHTML=(k.tin||[]).map((t,i)=>`<article class="tin"><h3><span class="n">${i+1}</span>${esc(t.tieu_de)}</h3><p>${esc(t.noi_dung)}</p><div class="from">Nguồn: <a href="${esc(t.link)}">${esc(t.nguon)}</a></div><div class="y"><b>Tin này có ý nghĩa gì với bạn</b>${esc(t.y_nghia)}</div></article>`).join('');
  const TV={tang:'▲ Có thể tăng',giam:'▼ Có thể giảm',di_ngang:'↔ Đi ngang',kho_doan:'? Khó đoán'};
  const tv=k.trien_vong;$('tvsec').hidden=!tv;
@@ -213,7 +211,7 @@ function render(){const k=issue();cur=k.so;
  $('hist').innerHTML=[...D.ky].reverse().map(x=>`<a href="#so-${esc(x.so)}" class="${x.so===k.so?'on':''}">Số ${esc(x.so)} · ${dmy(x.ngay)}</a>`).join('');
  $('next').textContent=`Cập nhật lần cuối ${dmy(D.cap_nhat)}.`+(D.ky_tiep_theo?` Kỳ tiếp theo dự kiến ${dmy(D.ky_tiep_theo)}.`:'');
  pick(sel)}
-function fromHash(){const m=location.hash.match(/^#so-(\w+)$/);cur=m?m[1]:D.ky[D.ky.length-1].so;render()}
+function fromHash(){const m=location.hash.match(/^#so-(\d+)(?:-([A-Z0-9_]+))?$/);cur=m?m[1]:D.ky[D.ky.length-1].so;if(m&&m[2]&&ITEMS.some(i=>i.k===m[2]))sel=m[2];render();pick(sel)}
 document.addEventListener('click',e=>{if(e.target.closest('a'))return;const t=e.target.closest('[data-k]');if(t)pick(t.dataset.k)});
 document.addEventListener('keydown',e=>{const t=e.target.closest?.('tr[data-k],.tile[data-k]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.k)}});
 $('ky').addEventListener('change',e=>{location.hash='so-'+e.target.value});

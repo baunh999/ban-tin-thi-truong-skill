@@ -31,7 +31,7 @@ Mọi câu trong bản tin phải phục vụ một trong ba điều trên. Câu
   2. File bản tin kỳ trước trong thư mục làm việc (`ban-tin-thi-truong-YYYY-MM-DD.html`).
   3. Không có cả hai: coi đây là Số 01 và tự tra giá kỳ trước.
 - Nếu kỳ cuối trong `data.json` đã có ngày phát hành là hôm nay, dừng lại và báo người dùng, trừ khi họ yêu cầu làm lại.
-- Riêng 4 dòng xăng dầu PVOIL, "kỳ trước" luôn là kỳ điều chỉnh giá PVOIL liền trước kỳ đang áp dụng (xem Bước 2), không phải giá trong bản tin trước. PVOIL chưa có kỳ điều chỉnh mới thì giữ nguyên số liệu nhóm này như kỳ cuối.
+- Riêng 4 dòng xăng dầu PVOIL, "kỳ trước" luôn là kỳ điều chỉnh giá PVOIL liền trước kỳ đang áp dụng (xem Bước 2), không phải giá trong bản tin trước. Chưa có kỳ điều chỉnh mới thì giữ nguyên số liệu nhóm này như kỳ cuối, trừ khi kỳ cuối còn ô trống: khi đó tra lại để bổ sung. Các quy tắc này cũng áp dụng khi phải lấy giá từ Petrolimex.
 
 ### Bước 2. Thu thập giá
 
@@ -42,17 +42,24 @@ Lấy theo thứ tự ưu tiên trong bảng. Chỉ chuyển sang nguồn dự p
 | Đồng LME, nhôm LME (USD/tấn, giá cash settlement) | Trang LME, mục Price graphs: đồng https://www.lme.com/metals/non-ferrous/lme-copper#Price+graphs, nhôm https://www.lme.com/metals/non-ferrous/lme-aluminium#Price+graphs | Westmetall (westmetall.com, đăng lại giá LME cash settlement), Reuters, Bloomberg |
 | Dầu WTI, dầu Brent (USD/thùng, giá đóng cửa phiên gần nhất) | OilPrice.com: https://oilprice.com/oil-price-charts/ | Sàn niêm yết chính thức để đối chiếu: WTI trên CME Group / NYMEX (https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html), Brent trên ICE Futures Europe (https://www.ice.com/products/219/Brent-Crude-Futures); sau đó Reuters, EIA (eia.gov) |
 | USD/VND mua vào (chuyển khoản), bán ra | vietcombank.com.vn | Không dùng nguồn khác |
-| Giá bán lẻ xăng E10 RON 95-III, E5 RON 92-II, dầu DO 0,05S-II, DO 0,001S-V (đồng/lít) | pvoil.com.vn/tin-gia-xang-dau | Không dùng nguồn khác |
+| Giá bán lẻ xăng E10 RON 95-III, E5 RON 92-II, dầu DO 0,05S-II, DO 0,001S-V (đồng/lít) | https://www.pvoil.com.vn/tin-gia-xang-dau | Petrolimex: https://www.petrolimex.com.vn/index.html (bảng "Giá bán lẻ xăng dầu", cột Vùng 1), chỉ khi trang PVOIL không lấy được giá |
 
 Quy tắc số liệu, vì người đọc có thể dùng số này khi làm việc với nhà cung cấp:
 
-- Mỗi con số ghi rõ nguồn và ngày lấy giá.
+- Mỗi con số phải có nguồn và ngày lấy giá, ghi trong trường `nguon_gia` của `data.json` (gọi là "dòng nguồn" ở các quy tắc bên dưới). Không hiển thị dòng này trong email hay trên web app: người dùng đã yêu cầu bỏ.
 - Không tìm được số đáng tin thì để ô trống, ghi "chưa có dữ liệu". Không ước đoán, không nội suy, không lấy số từ trang không rõ nguồn.
 - Tỷ giá chỉ lấy từ Vietcombank. Không lấy được thì ghi "chưa cập nhật".
-- Giá xăng dầu trong nước chỉ lấy từ PVOIL, không thay bằng giá Petrolimex hay giá cơ sở của Liên Bộ. Giá kỳ này là kỳ điều chỉnh gần nhất (thường 15:00 thứ Năm); ghi rõ ngày áp dụng. "So kỳ trước" của nhóm này là so với kỳ điều chỉnh giá trước, tính từ cột chênh lệch trên trang PVOIL (giá kỳ trước = giá hiện tại trừ chênh lệch). "So 7 ngày trước" lấy giá đang áp dụng đúng ngày cách đây 7 ngày, chọn ngày ở ô "Thời gian" trên trang PVOIL. Vì giá điều chỉnh hằng tuần, con số này thường trùng giá kỳ điều chỉnh trước; vẫn phải kiểm tra, vì có tuần điều chỉnh bất thường.
+- Giá xăng dầu trong nước: luôn mở trang PVOIL trước. Khi trang PVOIL không mở được, chặn truy cập, hoặc chưa có giá của kỳ điều chỉnh đang áp dụng, lấy giá từ trang chủ Petrolimex (https://www.petrolimex.com.vn/index.html), mục "Giá bán lẻ xăng dầu" ở góc trên bên phải. Không dùng giá tối đa của liên Bộ để thay thế. Khi dùng Petrolimex:
+  - Lấy cột **Vùng 1**, không lấy Vùng 2. Lấy đúng tên hàng: Xăng E10 RON 95-III (không phải RON 95-V), Xăng E5 RON 92-II, DO 0,05S-II, DO 0,001S-V.
+  - Kiểm tra dòng "Giá của Petrolimex cập nhật lúc..." trùng kỳ điều chỉnh đang áp dụng. Ngày cũ hơn thì không dùng.
+  - Trang này tải bảng giá bằng JavaScript nên `curl` hoặc WebFetch không thấy giá. Mở bằng trình duyệt (Playwright), đặt `timezoneId: 'Asia/Ho_Chi_Minh'` để giờ cập nhật hiện đúng giờ Việt Nam, chờ chữ "Vùng 1" xuất hiện rồi đọc bảng. Phiên chạy trên cloud cần cho phép `www.petrolimex.com.vn`, `portals.petrolimex.com.vn`, `files.petrolimex.com.vn` và `cdnjs.cloudflare.com`.
+  - Trang Petrolimex không có cột chênh lệch. Giá kỳ trước và giá 7 ngày trước lấy từ `data.json` theo ngày áp dụng; không có thì để trống. Nếu giá kỳ trước là của PVOIL, ghi rõ trong dòng nguồn là đang so hai hệ thống khác nhau.
+  - Ghi "giá Petrolimex, vùng 1" dưới tên từng mặt hàng lấy từ nguồn này trong email, và ghi trong `nguon_gia`, `luu_y`. Nếu cả 4 mặt hàng lấy từ Petrolimex, đổi chữ "PVOIL" ở dòng tiêu đề nhóm thành "Petrolimex, vùng 1".
+  - Nếu cả hai trang không mở được, có thể dùng ảnh chụp trang do người dùng gửi, hoặc giá trên báo ghi rõ là của PVOIL hay Petrolimex kèm ngày áp dụng, và báo cho người dùng. Không có thì ghi "chưa có dữ liệu".
+- Kỳ giá xăng dầu trong nước: Giá kỳ này là kỳ điều chỉnh gần nhất (thường 15:00 thứ Năm); ghi rõ ngày áp dụng. "So kỳ trước" của nhóm này là so với kỳ điều chỉnh giá trước, tính từ cột chênh lệch trên trang PVOIL (giá kỳ trước = giá hiện tại trừ chênh lệch). "So 7 ngày trước" lấy giá đang áp dụng đúng ngày cách đây 7 ngày, chọn ngày ở ô "Thời gian" trên trang PVOIL. Vì giá điều chỉnh hằng tuần, con số này thường trùng giá kỳ điều chỉnh trước; vẫn phải kiểm tra, vì có tuần điều chỉnh bất thường.
 - Đồng, nhôm dùng giá **cash settlement** (LME Official Settlement Price), không dùng giá 3-month. Trang LME công khai có thể chỉ hiện giá 3-month closing trễ một ngày; đừng điền số đó vào bảng, vì hai loại giá có thể lệch nhau hàng trăm USD/tấn. Nếu trang LME không có giá cash settlement, lấy từ Westmetall (bảng đăng lại LME cash settlement) và ghi rõ trong dòng nguồn.
 - WTI, Brent: đọc giá trên OilPrice.com (bảng giá và biểu đồ ở trang oil-price-charts). Trang này hiện giá đang giao dịch, cập nhật liên tục và có thể trễ vài phút, nên không lấy số đang nhảy trong phiên: lấy giá đóng cửa (previous close / last close) của phiên gần nhất, ghi rõ ngày của phiên đó. Đây là giá hợp đồng tương lai tháng gần nhất, WTI niêm yết trên CME/NYMEX (mã CL), Brent trên ICE Futures Europe. Nếu OilPrice.com không hiện rõ giá đóng cửa, lấy giá settlement trên trang CME hoặc ICE. Ghi rõ tháng hợp đồng nếu kỳ này hợp đồng gần nhất vừa đáo hạn (giá có thể nhảy do chuyển hợp đồng, không phải do thị trường). S&P Global vẫn là nguồn tin tức về dầu, không phải nguồn giá.
-- Đồng, nhôm: luôn mở trang LME trước. Chỉ dùng Westmetall hoặc nguồn khác khi trang LME không mở được, không hiện giá của phiên cần lấy, hoặc yêu cầu đăng nhập; khi đó ghi rõ nguồn thay thế trong dòng nguồn dưới bảng giá.
+- Đồng, nhôm: luôn mở trang LME trước. Chỉ dùng Westmetall hoặc nguồn khác khi trang LME không mở được, không hiện giá của phiên cần lấy, hoặc yêu cầu đăng nhập; khi đó ghi rõ nguồn thay thế trong dòng nguồn.
 - Tính % thay đổi từ chính các số đã lấy, làm tròn 1 chữ số thập phân. Riêng tỷ giá USD/VND làm tròn 2 chữ số ở cả hai cột so sánh (ví dụ ▲ 0,04%), vì tỷ giá thường chỉ đổi vài chục đồng, làm tròn 1 chữ số sẽ ra 0,0% và che mất hướng thay đổi.
 - Nếu không mở được trang nguồn mà chỉ thấy số qua kết quả tìm kiếm, chỉ dùng số khi có ít nhất 2 nguồn khớp nhau hoặc nguồn ghi rõ ngày, và báo cho người dùng biết số nào chưa đối chiếu trực tiếp trên trang gốc.
 - Nếu hai phiên liên tiếp ra cùng một giá (như nhôm 2.925 cả hai ngày), kiểm tra lại vì có thể đã lấy nhầm cùng một dòng.
@@ -81,7 +88,7 @@ Bản tin có đúng 5 phần, theo thứ tự:
 >
 > Đây là bản tin thị trường dành cho chuyên viên mua hàng và quản lý dự án cơ điện. Mỗi kỳ, chúng tôi tóm tắt biến động giá đồng, nhôm LME, giá dầu và tỷ giá USD, kèm những điểm cần lưu ý khi lên kế hoạch mua vật tư.
 
-**2. Bảng giá tóm tắt.** 10 dòng: Đồng LME, Nhôm LME, Dầu WTI, Dầu Brent, nhóm giá bán lẻ trong nước của PVOIL (Xăng E10 RON 95-III, Xăng E5 RON 92-II, Dầu DO 0,05S-II, Dầu DO 0,001S-V), USD/VND mua vào, USD/VND bán ra. Cột: giá kỳ trước, giá kỳ này, so kỳ trước, so 7 ngày trước; nguồn và ngày ghi dưới bảng. Cột "Kỳ trước" ghi đúng con số dùng để tính "So kỳ trước" (với xăng dầu PVOIL là giá kỳ điều chỉnh trước), để người đọc tự kiểm tra được phép tính.
+**2. Bảng giá tóm tắt.** 10 dòng: Đồng LME, Nhôm LME, Dầu WTI, Dầu Brent, nhóm giá bán lẻ trong nước của PVOIL (Xăng E10 RON 95-III, Xăng E5 RON 92-II, Dầu DO 0,05S-II, Dầu DO 0,001S-V), USD/VND mua vào, USD/VND bán ra. Cột: giá kỳ trước, giá kỳ này, so kỳ trước, so 7 ngày trước. Không ghi chú nguồn dưới bảng. Cột "Kỳ trước" ghi đúng con số dùng để tính "So kỳ trước" (với xăng dầu PVOIL là giá kỳ điều chỉnh trước), để người đọc tự kiểm tra được phép tính.
 
 **3. Tổng quan kỳ này.** Một đoạn 2–3 câu: nói tin lớn nhất kỳ, rồi nhắc tên 2 tin chính còn lại.
 
@@ -137,7 +144,7 @@ Dùng mẫu `assets/template.html`. Đọc chú thích trong mẫu để biết 
   | Dầu WTI | https://oilprice.com/oil-price-charts/ | https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.html |
   | Dầu Brent | https://oilprice.com/oil-price-charts/ | https://www.ice.com/products/219/Brent-Crude-Futures |
   | USD/VND | Trang tỷ giá trên vietcombank.com.vn có tra cứu theo ngày | Không dùng nguồn khác |
-  | Xăng dầu PVOIL (một nút chung cho cả nhóm, chữ "Xem lịch sử giá") | https://www.pvoil.com.vn/tin-gia-xang-dau | Không dùng nguồn khác |
+  | Xăng dầu PVOIL (một nút chung cho cả nhóm, chữ "Xem lịch sử giá") | https://www.pvoil.com.vn/tin-gia-xang-dau | https://www.petrolimex.com.vn/index.html (đổi chữ trên nút thành "Xem giá Petrolimex", vì trang này chỉ có giá hiện hành) |
 
   Mỗi kỳ, mở thử từng link trước khi gắn vào nút. Chỉ gắn link đã mở được và có biểu đồ hoặc bảng giá lịch sử. Nếu link ưu tiên lỗi, thử link thay thế. Nếu cả hai lỗi, xóa nút của dòng đó và báo cho người dùng. Không tự đoán hoặc tự tạo đường link, vì nút dẫn tới trang lỗi làm người đọc mất tin vào bản tin. Nếu trang đã đổi địa chỉ, dùng địa chỉ mới đã mở được và báo cho người dùng để cập nhật bảng này.
 - Font chữ là Roboto (Google Fonts), dự phòng Arial. Giữ nguyên khai báo font trong mẫu: Gmail, Apple Mail và điện thoại hiện Roboto; Outlook trên máy tính không tải font web nên tự chuyển sang Arial (mẫu đã có đoạn chặn để Outlook không rơi về Times New Roman). Chữ logo "RICONS" giữ kiểu serif.
@@ -151,7 +158,7 @@ Lưu file vào thư mục làm việc hiện tại với tên `ban-tin-thi-truon
 Trước khi giao, tự kiểm tra:
 
 - [ ] Lời chào đúng từng chữ.
-- [ ] Đủ 10 dòng giá, mỗi số có nguồn và ngày; % thay đổi tính đúng từ số đã ghi; màu đúng chiều.
+- [ ] Đủ 10 dòng giá, mỗi số có nguồn và ngày trong `nguon_gia`, không có dòng ghi chú nguồn dưới bảng; % thay đổi tính đúng từ số đã ghi; màu đúng chiều.
 - [ ] Đúng 3 tin chính, mỗi tin có ô "Tin này có ý nghĩa gì với bạn" nói tới vật tư cụ thể.
 - [ ] Tin nhanh không quá 4 tin, mỗi tin không quá 2 câu, có 1 tin về vàng và bạc.
 - [ ] Mọi link nguồn là link thật đã mở được, không tự tạo link.

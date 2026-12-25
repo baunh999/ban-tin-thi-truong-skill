@@ -1,6 +1,6 @@
 # Skill "Bản tin thị trường"
 
-Skill cho Claude viết **Bản tin thị trường** dạng email HTML (tương thích Outlook) về giá đồng LME, nhôm LME, dầu WTI, dầu Brent, xăng dầu PVOIL và tỷ giá USD/VND Vietcombank, dành cho chuyên viên mua hàng, trưởng phòng mua hàng và quản lý dự án cơ điện. Mỗi kỳ, skill cũng cập nhật web app "Bản tin thị trường" kèm phần "Triển vọng 7 ngày tới".
+Skill cho Claude viết **Bản tin thị trường** dạng email HTML (tương thích Outlook) về giá đồng LME, nhôm LME, dầu WTI, dầu Brent, xăng dầu PVOIL (dự phòng Petrolimex) và tỷ giá USD/VND Vietcombank, dành cho chuyên viên mua hàng, trưởng phòng mua hàng và quản lý dự án cơ điện. Mỗi kỳ, skill cũng cập nhật web app "Bản tin thị trường" kèm phần "Triển vọng 7 ngày tới".
 
 ## Cài đặt
 

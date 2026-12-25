@@ -21,9 +21,9 @@ File JSON một đối tượng. Không đổi tên khóa: `index.html` đọc �
 | `so` | chuỗi | Số kỳ 2 chữ số: "01", "02"... |
 | `ngay` | chuỗi | Ngày phát hành, YYYY-MM-DD |
 | `email` | chuỗi | Đường dẫn file email: "emails/YYYY-MM-DD.html" |
-| `pvoil_ky` | chuỗi | Ngày áp dụng kỳ điều chỉnh giá PVOIL đang dùng, YYYY-MM-DD |
+| `pvoil_ky` | chuỗi | Ngày áp dụng kỳ điều chỉnh giá xăng dầu đang dùng (PVOIL, hoặc Petrolimex khi dùng nguồn dự phòng), YYYY-MM-DD |
 | `gia` | đối tượng | 10 khóa giá, xem bên dưới |
-| `nguon_gia` | chuỗi | Đúng nội dung dòng "Nguồn và ngày lấy giá" trong email, bỏ chữ "Nguồn và ngày lấy giá:" ở đầu |
+| `nguon_gia` | chuỗi | Nguồn và ngày lấy giá của từng nhóm số. Chỉ lưu để tra cứu, không hiển thị trong email hay trên trang |
 | `tong_quan` | chuỗi | Đoạn tổng quan kỳ này |
 | `tin` | mảng 3 | Mỗi tin: `tieu_de`, `noi_dung`, `link`, `nguon`, `y_nghia` (nội dung ô "Tin này có ý nghĩa gì với bạn") |
 | `nhanh` | mảng ≤ 4 | Mỗi tin: `noi_dung`, `link`, `nguon` |
@@ -39,7 +39,7 @@ File JSON một đối tượng. Không đổi tên khóa: `index.html` đọc �
 ```
 
 - Giá là number (11961, 84.34), không phải chuỗi "11.961". Không có số đáng tin thì để `null`.
-- `ngay_*` là ngày của phiên giá (hoặc ngày áp dụng giá PVOIL, hoặc ngày bảng Vietcombank), không phải ngày phát hành.
+- `ngay_*` là ngày của phiên giá (hoặc ngày áp dụng giá PVOIL / Petrolimex, hoặc ngày bảng Vietcombank), không phải ngày phát hành.
 - Biểu đồ trên trang ghép các cặp (ngày, giá) của mọi kỳ, nên ngày phải đúng thì đường giá mới đúng.
 
 ### `trien_vong`
